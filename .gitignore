@@ -1,0 +1,16 @@
+# Dependências de todas as aplicações
+node_modules/
+
+# Variáveis de ambiente
+.env
+
+# Ficheiros gerados
+dist/
+build/
+
+# Logs
+*.log
+
+# Ficheiros do sistema
+.DS_Store
+Thumbs.db
