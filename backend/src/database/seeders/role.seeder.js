@@ -1,6 +1,6 @@
-import pool from "../../../database/db.js"
+import pool from "../db.js"
 import { randomUUID } from "node:crypto"
-import AppError from "../../../shared/errors/AppError.js"
+import AppError from "../../shared/errors/AppError.js"
 
 const roleSeeder = async () => {
     try {
@@ -9,7 +9,7 @@ const roleSeeder = async () => {
         const id = randomUUID();
         const role = "Administrador";
 
-        const [rows] = await pool.execute(
+        await pool.execute(
             "INSERT INTO roles (id, role) VALUES (uuid_to_bin(?), ?)",
             [id, role]
         )

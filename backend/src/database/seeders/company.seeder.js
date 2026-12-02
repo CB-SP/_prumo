@@ -1,0 +1,23 @@
+import pool from "../db.js"
+import { randomUUID } from "node:crypto"
+import AppError from "../../shared/errors/AppError.js"
+
+const companySeed = async () => {
+    try {
+        console.log("Criando empresa...")
+        
+        const id = randomUUID()
+        const name = "Mara Fashion"
+
+        await pool.execute(
+            "INSERT INTO companies (id, name) VALUES (uuid_to_bin(?), ?)",
+            [id, name]
+        )
+
+        console.log("Empresa criada...")
+    } catch (error) {
+        throw new AppError("Falha ao criar empresa", 500)
+    }
+}
+
+export default companySeed
