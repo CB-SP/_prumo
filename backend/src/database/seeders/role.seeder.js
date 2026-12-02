@@ -16,7 +16,7 @@ const roleSeeder = async () => {
 
         console.log("Role criado com sucesso...")
     } catch (error) {
-        throw new AppError("Falha ao criar role Administrador", 500)
+        throw new AppError(`Falha ao criar role Administrador: ${error}`, 500)
     }
 }
 
