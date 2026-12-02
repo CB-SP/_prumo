@@ -5,7 +5,8 @@
   "main": "../backend/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node --watch ../backend/server.js"
+    "dev": "node --watch ../backend/server.js",
+    "db:seed": "node ./src/database/seeders.js"
   },
   "keywords": [],
   "author": "Kelson de Sousa",
