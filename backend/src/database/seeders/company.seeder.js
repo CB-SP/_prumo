@@ -16,7 +16,7 @@ const companySeed = async () => {
 
         console.log("Empresa criada...")
     } catch (error) {
-        throw new AppError("Falha ao criar empresa", 500)
+        throw new AppError(`Falha ao criar empresa: ${error}`, 500)
     }
 }
 
