@@ -6,9 +6,11 @@ import validateSchema from "../../../shared/errors/validate.schema.js"
 export const login = async (req, res) => {
     const credentials = validateSchema(loginSchema, loginDto(req.body))
 
+    const token = await services.login(credentials)
+
     res.status(200).json({
         "success": true,
         "message": "Login efectuado com sucesso",
-        "token": credentials
+        "token": token
     })
 }
