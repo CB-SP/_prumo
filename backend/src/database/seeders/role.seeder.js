@@ -10,7 +10,7 @@ const roleSeeder = async () => {
         const role = "Administrador";
 
         await pool.execute(
-            "INSERT INTO roles (id, role) VALUES (uuid_to_bin(?), ?)",
+            "INSERT INTO roles (id, role) VALUES (uuid_to_bin(?), ?) ON DUPLICATE KEY UPDATE role = role",
             [id, role]
         )
 
