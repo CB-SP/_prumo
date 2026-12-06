@@ -21,7 +21,7 @@ const roleCompanySeed = async () => {
         const { company } = company_rows[0]
 
         await pool.execute(
-            "INSERT INTO roles_companies (id, role, company) VALUES (uuid_to_bin(?), ?, ?) ON DUPLICATE KEY UPDATE role = role, company = company",
+            "INSERT INTO roles_companies (id, role, company) VALUES (UUID_TO_BIN(?), ?, ?) ON DUPLICATE KEY UPDATE role = role, company = company",
             [id, role, company]
         )
 
