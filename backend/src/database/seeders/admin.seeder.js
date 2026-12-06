@@ -18,7 +18,7 @@ const adminSeed = async () => {
         const { role } = row[0]
 
         await pool.execute(
-            "INSERT INTO users (id, name, email, password, role, status, type) VALUES (uuid_to_bin(?), ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE email = email",
+            "INSERT INTO users (id, name, email, password, role, status, type) VALUES (UUID_TO_BIN(?), ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE email = email",
             [id, ADMIN_NAME, ADMIN_EMAIL, password, role, ADMIN_STATUS, ADMIN_TYPE]
         )
 
