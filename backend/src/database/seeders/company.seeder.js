@@ -10,7 +10,7 @@ const companySeed = async () => {
         const name = "Mara Fashion"
 
         await pool.execute(
-            "INSERT INTO companies (id, name) VALUES (uuid_to_bin(?), ?) ON DUPLICATE KEY UPDATE name = name",
+            "INSERT INTO companies (id, name) VALUES (UUID_TO_BIN(?), ?) ON DUPLICATE KEY UPDATE name = name",
             [id, name]
         )
 

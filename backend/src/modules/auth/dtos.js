@@ -6,3 +6,11 @@ export const loginDto = (data) => {
         "password": password
     }
 }
+
+export const refreshDto = (data) => {
+    const { refresh_token } = data
+
+    return {
+        refresh_token
+    }
+}
