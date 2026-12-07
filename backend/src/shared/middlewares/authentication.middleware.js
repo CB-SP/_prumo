@@ -6,20 +6,28 @@ const authenticationMiddleware = (req, res, next) => {
     const authorization = req.headers.authorization
 
     if (!authorization) {
-        throw new AppError("Usuário não autenticado", 401)
+        throw new AppError("ACCESS_TOKEN_MISSING", 401)
     }
 
-    const token = authorization.split(" ")[1]
+    const [scheme, token] = authorization.split(" ")
+
+    if (scheme !== "Bearer") {
+        throw new AppError("ACCESS_TOKEN_INVALID", 401)
+    }
 
     if (!token) {
-        throw new AppError("Usuário não autenticado", 401)
+        throw new AppError("ACCESS_TOKEN_MISSING", 401)
     }
 
     try {
         const user = jwt.verify(token, JWT_SECRET)
         req.user = user
     } catch (error) {
-        throw new AppError(`Token inválido: ${error}`, 401)
+        if (error.name === "TokenExpiredError") {
+            throw new AppError("ACCESS_TOKEN_EXPIRED", 401)
+        }
+
+        throw new AppError("ACCESS_TOKEN_INVALID", 401)
     }
 
     next()
