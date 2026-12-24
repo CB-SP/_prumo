@@ -1,18 +1,20 @@
 import "dotenv/config"
-import roleSeeder from "./role.seeder.js"
+import roleSeed from "./role.seeder.js"
 import companySeed from "./company.seeder.js"
 import adminSeed from "./admin.seeder.js"
-import roleCompanySeed from "./role.company.seeder.js"
+import userRoleSeed from "./user.role.seeder.js"
+import moduleSeed from "./module.seeder.js"
+import moduleCompanySeed from "./module.company.seeder.js"
 
-const runSeeders = async () => {
-    console.log("A executar seeders...")
-
-    await roleSeeder()
-    await companySeed()
+const runSeeds = async () => {
     await adminSeed()
-    await roleCompanySeed()
+    await companySeed()
+    await roleSeed()
+    await userRoleSeed()
+    await moduleSeed()
+    await moduleCompanySeed()
 
-    console.log("Seeders executados com sucesso...")
+    console.log("Seeders checked")
 }
 
-runSeeders()
+runSeeds()

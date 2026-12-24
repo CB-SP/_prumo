@@ -6,23 +6,15 @@ import { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_STATUS, ADMIN_TYPE } fro
 
 const adminSeed = async () => {
     try {
-        console.log("Criando Administrador...")
-
         const id = randomUUID()
         const password = await bcrypt.hash(ADMIN_PASSWORD, 8)
 
-        const [row] = await pool.execute(
-            "SELECT id AS role FROM roles WHERE role = 'Administrador' LIMIT 1"
-        )
-
-        const { role } = row[0]
-
         await pool.execute(
-            "INSERT INTO users (id, name, email, password, role, status, type) VALUES (UUID_TO_BIN(?), ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE email = email",
-            [id, ADMIN_NAME, ADMIN_EMAIL, password, role, ADMIN_STATUS, ADMIN_TYPE]
+            "INSERT INTO users (id, name, email, password, status, type) VALUES (UUID_TO_BIN(?), ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE email = email",
+            [id, ADMIN_NAME, ADMIN_EMAIL, password, ADMIN_STATUS, ADMIN_TYPE]
         )
 
-        console.log("Administrador criado...")
+        console.log("Admin checked")
     } catch (error) {
         throw new AppError(`Falha ao criar Administrador: ${error}`, 500)
     }
