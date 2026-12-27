@@ -1,0 +1,18 @@
+.textArea {
+    background-color: transparent;
+    height: 50px;
+    border: 1px solid var(--color-text-muted);
+    outline: none;
+    transition: all .1s ease-in-out;
+    color: var(--color-white);
+    font-size: var(--text-nl);
+    padding: .5rem;
+    height: 130px;
+    resize: none;
+    font-size: var(--text-sm);
+    font-family: inherit;
+
+    &:focus {
+        border-color: var(--color-purple);
+    }
+}
