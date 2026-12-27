@@ -1,0 +1,20 @@
+.input {
+    background-color: transparent;
+    height: 50px;
+    width: 100%;
+    border: 1px solid var(--color-text-muted);
+    outline: none;
+    transition: all .1s ease-in-out;
+    color: var(--color-white);
+    font-size: var(--text-nl);
+    padding: 1rem;
+
+    &:focus {
+        border-color: var(--color-purple);
+    }
+
+    &:-webkit-autofill {
+        box-shadow: 0 0 0 1000px var(--color-primary-deep) inset !important;
+        -webkit-text-fill-color: var(--color-white) !important;
+    }
+}
