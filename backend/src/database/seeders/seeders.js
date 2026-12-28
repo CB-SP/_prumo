@@ -5,6 +5,7 @@ import adminSeed from "./admin.seeder.js"
 import userRoleSeed from "./user.role.seeder.js"
 import moduleSeed from "./module.seeder.js"
 import moduleCompanySeed from "./module.company.seeder.js"
+import permissionsSeed from "./permissions.seeder.js"
 
 const runSeeds = async () => {
     await adminSeed()
@@ -13,6 +14,7 @@ const runSeeds = async () => {
     await userRoleSeed()
     await moduleSeed()
     await moduleCompanySeed()
+    await permissionsSeed()
 
     console.log("Seeders checked")
 }

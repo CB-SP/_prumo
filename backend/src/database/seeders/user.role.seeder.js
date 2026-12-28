@@ -1,29 +1,30 @@
 import pool from "../db.js"
 import { randomUUID } from "node:crypto"
+import fs from "fs/promises"
 import AppError from "../../shared/errors/AppError.js"
-import { ADMIN_NAME, DEFAULT_ROLE } from "../../config/config.js"
 
 const userRoleSeed = async () => {
     try {
-        const id = randomUUID()
+        const [ { name } ] = JSON.parse(await fs.readFile("src/database/factories/admin.json", "utf-8"))
+        const [ { role } ] = JSON.parse(await fs.readFile("src/database/factories/roles.json", "utf-8"))
 
-        const [role] = await pool.execute(
+        const [role_row] = await pool.execute(
             "SELECT id AS role_id FROM roles WHERE role = ? LIMIT 1",
-            [DEFAULT_ROLE]
+            [role]
         )
 
-        const { role_id } = role[0]
+        const { role_id } = role_row[0]
 
-        const [user] = await pool.execute(
-            "SELECT id AS user_id FROM users WHERE name = ? LIMIT 1",
-            [ADMIN_NAME]
+        const [admin] = await pool.execute(
+            "SELECT id AS admin_id FROM users WHERE name = ? LIMIT 1",
+            [name]
         )
 
-        const { user_id } = user[0]
+        const { admin_id } = admin[0]
 
         await pool.execute(
             "INSERT INTO user_roles (id, user, role) VALUES (UUID_TO_BIN(?), ?, ?) ON DUPLICATE KEY UPDATE user = user, role = role",
-            [id, user_id, role_id]
+            [randomUUID(), admin_id, role_id]
         )
 
         console.log("Admin - Role checked")

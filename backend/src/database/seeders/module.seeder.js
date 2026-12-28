@@ -1,17 +1,18 @@
 import pool from "../db.js"
 import { randomUUID } from "node:crypto"
+import fs from "fs/promises"
 import AppError from "../../shared/errors/AppError.js"
-import { DEFAULT_MODULE } from "../../config/config.js"
 
 const moduleSeed = async () => {
     try {
-        const id = randomUUID()
-        const description = "Módulo destinado à gestão das operações administrativas, permitindo organizar informações, acompanhar atividades, gerir recursos e supervisionar os processos internos da empresa."
+        const modules = JSON.parse(await fs.readFile("src/database/factories/modules.json", "utf-8"))
 
-        await pool.execute(
-            "INSERT INTO modules (id, module, description) VALUES (UUID_TO_BIN(?), ?, ?) ON DUPLICATE KEY UPDATE module = module",
-            [id, DEFAULT_MODULE, description]
-        )
+        for (const element of modules) {
+            await pool.execute(
+                "INSERT INTO modules (id, module, description) VALUES (UUID_TO_BIN(?), ?, ?) ON DUPLICATE KEY UPDATE module = module",
+                [randomUUID(), element.module, element.description]
+            )
+        }
 
         console.log("Module checked")
     } catch (error) {
