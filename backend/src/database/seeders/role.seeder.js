@@ -1,30 +1,31 @@
 import pool from "../db.js"
 import { randomUUID } from "node:crypto"
+import fs from "fs/promises"
 import AppError from "../../shared/errors/AppError.js"
-import { ADMIN_NAME, COMPANY_NAME, DEFAULT_ROLE } from "../../config/config.js"
 
 const roleSeed = async () => {
     try {
-        const id = randomUUID()
-        const description = "Responsável pela gestão e administração do sistema, com acesso total às funcionalidades, permissões e configurações, podendo gerir utilizadores e supervisionar todas as operações."
+        const [ { name } ] = JSON.parse(await fs.readFile("src/database/factories/admin.json", "utf-8"))
+        const [ { company } ] = JSON.parse(await fs.readFile("src/database/factories/company.json", "utf-8"))
+        const [ { role, description } ] = JSON.parse(await fs.readFile("src/database/factories/roles.json", "utf-8"))
 
-        const [user] = await pool.execute(
-            "SELECT id AS user_id FROM users WHERE name = ? LIMIT 1",
-            [ADMIN_NAME]
+        const [admin] = await pool.execute(
+            "SELECT id AS admin_id FROM users WHERE name = ? LIMIT 1",
+            [name]
         )
 
-        const { user_id } = user[0]
+        const { admin_id } = admin[0]
 
-        const [company] = await pool.execute(
+        const [company_row] = await pool.execute(
             "SELECT id AS company_id FROM companies WHERE name = ? LIMIT 1",
-            [COMPANY_NAME]
+            [company]
         )
 
-        const { company_id } = company[0]
+        const { company_id } = company_row[0]
 
         await pool.execute(
             "INSERT INTO roles (id, role, description, company, created_by, updated_by) VALUES (UUID_TO_BIN(?), ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE role = role",
-            [id, DEFAULT_ROLE, description, company_id, user_id, user_id]
+            [randomUUID(), role, description, company_id, admin_id, admin_id]
         )
 
         console.log("Admin Role checked")

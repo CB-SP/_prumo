@@ -1,22 +1,23 @@
 import pool from "../db.js"
 import { randomUUID } from "node:crypto"
-import { ADMIN_NAME, COMPANY_NAME } from "../../config/config.js"
+import fs from "fs/promises"
 import AppError from "../../shared/errors/AppError.js"
 
 const companySeed = async () => {
     try {
-        const id = randomUUID()
+        const [ { name }] = JSON.parse(await fs.readFile("src/database/factories/admin.json", "utf-8"))
+        const [ { company} ] = JSON.parse(await fs.readFile("src/database/factories/company.json", "utf-8"))
 
-        const [row] = await pool.execute(
-            "SELECT id AS user_id FROM users WHERE name = ? LIMIT 1",
-            [ADMIN_NAME]
+        const [admin] = await pool.execute(
+            "SELECT id AS admin_id FROM users WHERE name = ? LIMIT 1",
+            [name]
         )
 
-        const { user_id } = row[0]
+        const { admin_id } = admin[0]
 
         await pool.execute(
             "INSERT INTO companies (id, name, created_by, updated_by) VALUES (UUID_TO_BIN(?), ?, ?, ?) ON DUPLICATE KEY UPDATE name = name",
-            [id, COMPANY_NAME, user_id, user_id]
+            [randomUUID(), company, admin_id, admin_id]
         )
 
         console.log("Company checked")

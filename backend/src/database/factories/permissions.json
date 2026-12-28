@@ -1,0 +1,7 @@
+[
+    {
+        "module": "Administrativo",
+        "permission": "users.invite",
+        "description": "Convidar usuários"
+    }
+]

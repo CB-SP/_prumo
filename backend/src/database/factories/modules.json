@@ -1,0 +1,11 @@
+[
+    {
+        "module": "Administrativo",
+        "description": "Módulo destinado à gestão das operações administrativas, permitindo organizar informações, acompanhar atividades, gerir recursos e supervisionar os processos internos da empresa."
+    },
+
+    {
+        "module": "Gestão de Stock",
+        "description": "Permite controlar e organizar os produtos e materiais da empresa, acompanhando entradas, saídas, quantidades disponíveis e níveis de stock. Facilita a identificação de produtos em falta, evitando perdas e garantindo uma gestão eficiente dos recursos."
+    }
+]
