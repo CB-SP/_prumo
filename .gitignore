@@ -3,8 +3,6 @@ node_modules/
 
 # Variáveis de ambiente
 .env
-.env.test
-.env.production
 
 # Ficheiros gerados
 dist/
